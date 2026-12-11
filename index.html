@@ -114,6 +114,17 @@
   .notes .t { font-weight: 600; }
   .notes .d { color: var(--muted); font-size: .94rem; }
 
+  .row.proj { grid-template-columns: 104px 1fr 1.5fr auto; }
+  .cover { display: block; }
+  .cover img { display: block; width: 104px; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+  .cover:hover img { border-color: var(--accent); }
+
+  /* About photo */
+  .about-grid { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
+  .portrait { position: relative; width: 200px; height: 200px; border-radius: 50%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
+  .portrait .initials { font: 700 3.2rem var(--serif); color: var(--accent); }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
   /* Poetry */
   .poems { max-width: 46rem; }
   .poem { border-top: 1px solid var(--line); }
@@ -154,6 +165,9 @@
     .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
     .graph { max-width: 420px; }
     .row { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 24px; }
+    .row.proj { grid-template-columns: 1fr; }
+    .portrait { width: 150px; height: 150px; }
     .contact-grid { grid-template-columns: 1fr; gap: 32px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -208,60 +222,70 @@
   <section id="about">
     <div class="wrap">
       <h2>About</h2>
+      <!-- PHOTO: upload a square photo named photo.jpg next to index.html. Until then the initials are shown. -->
+      <div class="about-grid">
+        <div class="portrait"><span class="initials">KG</span><img src="photo.jpg" alt="Kundan Gupta" onerror="this.remove()"></div>
+        <div>
       <p>I am a first-year M.Sc. Mathematics student at the School of Basic Sciences, C.S.J.M. University, Kanpur. Writing things down is how I make sense of them, which is why this website has a monthly vlog, a notes section and a corner for poetry.</p>
       <p>For the past three years, since the start of my graduation, I have been an INSPIRE-SHE scholar, a scholarship of the Department of Science and Technology. Through it I built a few mentorship projects, and you will find them below.</p>
       <p>At the moment I am still deciding what my research should be about. A paper is also in the works, though it needs more time before it can be shared.</p>
       <p>Outside mathematics, I write poetry. A small part of this site is kept for it.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- SCHOLARSHIP + MENTORSHIP PROJECTS — copy a block to add another project. Put the PDF in the files folder. -->
+  <!-- SCHOLARSHIP + MENTORSHIP PROJECTS — copy a block to add another project. Upload the PDF and its cover image next to index.html. -->
   <section id="scholarship">
     <div class="wrap">
       <h2>Scholarship and mentorship</h2>
       <p class="intro">INSPIRE Scholarship for Higher Education (SHE), Department of Science and Technology, Government of India. I have received it for three years, since the start of my graduation. These are the mentorship projects I built under it.</p>
 
-      <article class="row">
+      <article class="row proj">
+        <a class="cover" href="black-holes-and-gravity.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="cover-black-holes.jpg" alt="" loading="lazy"></a>
         <div>
           <h3>Mathematical Study of Black Holes and Gravity</h3>
           <div class="meta">Session 2025-26<br>Guide: Dr. P. N. Pathak, School of Basic Sciences, CSJMU Campus, Kanpur</div>
         </div>
         <p>A mathematical look at gravity and black holes, from Newton’s law of gravitation and Einstein’s general relativity to the Schwarzschild radius, event horizons and Hawking radiation.</p>
         <div class="links">
-          <a href="files/black-holes-and-gravity.pdf">Report (PDF)</a>
+          <a href="black-holes-and-gravity.pdf" target="_blank" rel="noopener">PDF</a>
         </div>
       </article>
 
-      <article class="row">
+      <article class="row proj">
+        <a class="cover" href="planck-constant-using-led.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="cover-planck-constant.jpg" alt="" loading="lazy"></a>
         <div>
           <h3>Measurement of Planck’s Constant using Colour LEDs</h3>
           <div class="meta">Session 2024-25<br>Guide: Dr. Suresh Kumar Sharma, Department of Physics, School of Basic Sciences, CSJMU Campus, Kanpur</div>
         </div>
         <p>An experiment that finds Planck’s constant from the threshold voltages of red, yellow, green and blue LEDs, together with the theory of band gaps and photon energy behind it.</p>
         <div class="links">
-          <a href="files/planck-constant-using-led.pdf">Report (PDF)</a>
+          <a href="planck-constant-using-led.pdf" target="_blank" rel="noopener">PDF</a>
         </div>
       </article>
 
-      <article class="row">
+      <article class="row proj">
+        <a class="cover" href="differential-equations-in-real-life.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="cover-differential-equations.jpg" alt="" loading="lazy"></a>
         <div>
           <h3>Applications of Differential Equations in Real Life</h3>
           <div class="meta">Session 2024-25<br>Guide: Dr. Kalyan Sinha, Acharya Brojendra Nath Seal College</div>
         </div>
         <p>How differential equations model motion, electrical circuits, population growth, the spread of disease and cooling, with a short history from Newton and Leibniz to the present day.</p>
         <div class="links">
-          <a href="files/differential-equations-in-real-life.pdf">Report (PDF)</a>
+          <a href="differential-equations-in-real-life.pdf" target="_blank" rel="noopener">PDF</a>
         </div>
       </article>
 
-      <article class="row">
+      <article class="row proj">
+        <a class="cover" href="luzin-theorem-real-analysis.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="cover-luzin-theorem.jpg" alt="" loading="lazy"></a>
         <div>
           <h3>Luzin’s Theorem in Real Analysis</h3>
           <div class="meta">Session 2023-24<br>Guide: Dr. Kalyan Sinha, Acharya Brojendra Nath Seal College</div>
         </div>
         <p>A study of Luzin’s theorem, which says a measurable function is nearly continuous. It covers the proof through Egorov’s theorem, Luzin’s property (N) and the link with L<sup>p</sup> spaces.</p>
         <div class="links">
-          <a href="files/luzin-theorem-real-analysis.pdf">Report (PDF)</a>
+          <a href="luzin-theorem-real-analysis.pdf" target="_blank" rel="noopener">PDF</a>
         </div>
       </article>
 
@@ -338,10 +362,10 @@ And the second line here</div>
     </div>
   </section>
 
-  <!-- NOTES — EDIT. Put your PDFs in the files folder, then add rows like this one and delete the "soon" line:
+  <!-- NOTES — EDIT. Upload your PDFs next to index.html, then add rows like this one and delete the "soon" line:
   <li>
     <div><div class="t">Topic name</div><div class="d">One line on what the notes cover</div></div>
-    <a href="files/topic-notes.pdf">PDF</a>
+    <a href="topic-notes.pdf">PDF</a>
   </li>
   -->
   <section id="notes">
