@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kundan Gupta · Mathematics, projects and notes</title>
-<meta name="description" content="Personal website: research project, paper, mentorship project, scholarship project, monthly vlog and knowledge notes.">
+<title>Kundan Gupta · Mathematics, poetry and notes</title>
+<meta name="description" content="Kundan Gupta, M.Sc. Mathematics student at C.S.J.M. University, Kanpur. Mentorship projects, research, poetry, a monthly vlog and notes.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 
 <!-- Math in your notes: write formulas like \( x^2 + y^2 = r^2 \) -->
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };</script>
@@ -25,7 +25,7 @@
     --accent-ink: #ffffff;
     --mark: #d99a1c;
     --radius: 6px;
-    --serif: 'Spectral', Georgia, 'Times New Roman', serif;
+    --serif: 'Spectral', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
     --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -113,8 +113,20 @@
   .notes li:last-child { border-bottom: 1px solid var(--line); }
   .notes .t { font-weight: 600; }
   .notes .d { color: var(--muted); font-size: .94rem; }
-  .formula { margin-top: 28px; padding: 18px 22px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; max-width: 46rem; }
-  .formula b { font-family: var(--serif); }
+
+  /* Poetry */
+  .poems { max-width: 46rem; }
+  .poem { border-top: 1px solid var(--line); }
+  .poem:last-child { border-bottom: 1px solid var(--line); }
+  .poem summary { display: flex; align-items: baseline; gap: 16px; padding: 18px 0; cursor: pointer; list-style: none; }
+  .poem summary::-webkit-details-marker { display: none; }
+  .poem summary h3 { font: 600 1.25rem/1.3 var(--serif); margin: 0; flex: 1; }
+  .poem summary .meta { color: var(--muted); font-size: .9rem; }
+  .poem summary::after { content: '+'; color: var(--accent); font-size: 1.5rem; line-height: 1; }
+  .poem[open] summary::after { content: '\2212'; }
+  .verse { white-space: pre-line; font: 400 1.2rem/1.9 var(--serif); padding: 0 0 28px; max-width: 34rem; }
+  .soon { color: var(--muted); font-style: italic; margin: 0; white-space: nowrap; }
+  p.soon { white-space: normal; }
 
   /* Contact form */
   .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
@@ -155,8 +167,9 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#paper">Paper</a></li>
+        <li><a href="#scholarship">Scholarship</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#poetry">Poetry</a></li>
         <li><a href="#vlogs">Monthly vlog</a></li>
         <li><a href="#notes">Notes</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -167,14 +180,13 @@
 
 <main id="top">
 
-  <!-- HERO — EDIT: Kundan Gupta, one-line intro, GitHub link -->
   <div class="hero">
     <div class="wrap">
       <div>
         <h1>Kundan Gupta</h1>
-        <p class="lead">M.Sc. Mathematics student. I write up what I learn and share the projects I build, from research and scholarship work to a monthly written vlog.</p>
+        <p class="lead">M.Sc. Mathematics student at the School of Basic Sciences, C.S.J.M. University, Kanpur, and an INSPIRE-SHE scholar. This is where I keep my projects, notes and poetry.</p>
         <div class="actions">
-          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn primary" href="#scholarship">See my work</a>
           <a class="btn ghost" href="https://github.com/kundanmath" target="_blank" rel="noopener">GitHub profile</a>
         </div>
       </div>
@@ -193,138 +205,135 @@
     </div>
   </div>
 
-  <!-- ABOUT — EDIT -->
   <section id="about">
     <div class="wrap">
       <h2>About</h2>
-      <p>I’m a mathematics student who likes understanding a topic well enough to explain it. This site is where I keep my research work, my paper, my mentorship and scholarship projects, my monthly vlog and my study notes in one place.</p>
-      <p>Everything here is linked to its code or source on GitHub, so you can follow along or reuse it.</p>
+      <p>I am a first-year M.Sc. Mathematics student at the School of Basic Sciences, C.S.J.M. University, Kanpur. Writing things down is how I make sense of them, which is why this website has a monthly vlog, a notes section and a corner for poetry.</p>
+      <p>For the past three years, since the start of my graduation, I have been an INSPIRE-SHE scholar, a scholarship of the Department of Science and Technology. Through it I built a few mentorship projects, and you will find them below.</p>
+      <p>At the moment I am still deciding what my research should be about. A paper is also in the works, though it needs more time before it can be shared.</p>
+      <p>Outside mathematics, I write poetry. A small part of this site is kept for it.</p>
     </div>
   </section>
 
-  <!-- PROJECTS — EDIT titles, descriptions, links. Copy a <article class="row"> block to add more. -->
-  <section id="projects">
+  <!-- SCHOLARSHIP + MENTORSHIP PROJECTS — EDIT the titles, text and links. Copy a block to add another project. -->
+  <section id="scholarship">
     <div class="wrap">
-      <h2>Projects</h2>
-      <p class="intro">Research, mentorship and scholarship work, with code and write-ups.</p>
+      <h2>Scholarship and mentorship</h2>
+      <p class="intro">INSPIRE Scholarship for Higher Education (SHE), Department of Science and Technology, Government of India. I have received it for three years, since the start of my graduation. These are the mentorship projects I built under it.</p>
 
       <article class="row">
         <div>
-          <h3>Research project title</h3>
-          <div class="meta">Research · 2026</div>
+          <h3>Mentorship project 1 title</h3>
+          <div class="meta">Mentorship · INSPIRE-SHE</div>
         </div>
-        <p>Two or three lines on the question you studied, the method you used and what you found.</p>
+        <p>What the project was about, what you built and what you learned from it.</p>
         <div class="links">
-          <a href="https://github.com/kundanmath/research-project" target="_blank" rel="noopener">Code</a>
-          <a href="files/research-report.pdf">Report</a>
+          <a href="https://github.com/kundanmath/mentorship-project-1" target="_blank" rel="noopener">Code</a>
+          <a href="files/mentorship-project-1.pdf">Report</a>
         </div>
       </article>
 
       <article class="row">
         <div>
-          <h3>Mentorship project title</h3>
-          <div class="meta">Mentorship · 2026</div>
+          <h3>Mentorship project 2 title</h3>
+          <div class="meta">Mentorship · INSPIRE-SHE</div>
         </div>
-        <p>What you worked on with your mentor, what you built and what you learned along the way.</p>
+        <p>What the project was about, what you built and what you learned from it.</p>
         <div class="links">
-          <a href="https://github.com/kundanmath/mentorship-project" target="_blank" rel="noopener">Code</a>
-          <a href="#vlogs">Progress</a>
-        </div>
-      </article>
-
-      <article class="row">
-        <div>
-          <h3>Scholarship project title</h3>
-          <div class="meta">Scholarship · 2026</div>
-        </div>
-        <p>What the scholarship project is about, what you built or studied and where it stands now.</p>
-        <div class="links">
-          <a href="https://github.com/kundanmath/scholarship-project" target="_blank" rel="noopener">Code</a>
-          <a href="files/scholarship-report.pdf">Report</a>
+          <a href="https://github.com/kundanmath/mentorship-project-2" target="_blank" rel="noopener">Code</a>
+          <a href="files/mentorship-project-2.pdf">Report</a>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- PAPER — EDIT -->
-  <section id="paper">
+  <section id="research">
     <div class="wrap">
-      <h2>Paper</h2>
-      <p class="intro">Published or in-progress work.</p>
+      <h2>Research and paper</h2>
+      <p class="intro">Work in progress. I will post the details here once they are ready to be shared.</p>
 
       <article class="row">
         <div>
-          <h3>Title of your paper</h3>
-          <div class="meta">Kundan Gupta · Draft, 2026</div>
+          <h3>Research project</h3>
+          <div class="meta">Choosing a direction</div>
         </div>
-        <p>A short abstract in two or three sentences: the problem, the approach and the main result.</p>
-        <div class="links">
-          <a href="files/paper.pdf">PDF</a>
-          <a href="https://github.com/kundanmath/paper" target="_blank" rel="noopener">Source</a>
+        <p>I am still exploring topics. Once a problem is fixed, its description, notes and code will be posted here.</p>
+        <div class="soon">Coming soon</div>
+      </article>
+
+      <article class="row">
+        <div>
+          <h3>Research paper</h3>
+          <div class="meta">In progress</div>
         </div>
+        <p>A paper is being prepared for publication. The abstract and a link to the manuscript will appear here when it is ready.</p>
+        <div class="soon">Coming soon</div>
       </article>
     </div>
   </section>
 
-  <!-- MONTHLY VLOG (written) — EDIT. At the end of each month, copy one <article class="entry"> block
-       to the top of the list and write about the month. Newest entry goes first. -->
+  <!-- POETRY — EDIT. To add a poem, copy one <details class="poem"> block and paste it at the top of the list.
+       Write each line of the poem on its own line; line breaks and blank lines between stanzas are kept as you type them.
+       Start the first line right after <div class="verse"> and end the last line right before </div>. Hindi and English both work. -->
+  <section id="poetry">
+    <div class="wrap">
+      <h2>Poetry</h2>
+      <p class="intro">A small collection of what I have written. Tap a title to read the poem.</p>
+
+      <div class="poems">
+        <details class="poem">
+          <summary><h3>Title of your poem</h3><span class="meta">December 2026</span></summary>
+          <div class="verse">Write the first line of your poem here
+Write the second line here
+
+Write the first line of the next stanza here
+And the second line here</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONTHLY VLOG (written) — EDIT. At the end of each month, delete the "soon" line and paste an entry like the one below.
+       Newest entry goes first.
+  <article class="entry">
+    <h3>December 2026</h3>
+    <div class="meta">Written on 31 December 2026</div>
+    <p>A short summary of the month.</p>
+    <h4>What I achieved</h4>
+    <ul><li>First thing</li><li>Second thing</li></ul>
+    <h4>What I learned</h4>
+    <p>One or two things that were new or hard this month.</p>
+    <h4>Next month</h4>
+    <p>The goals for the coming month.</p>
+  </article>
+  -->
   <section id="vlogs">
     <div class="wrap">
       <h2>Monthly vlog</h2>
       <p class="intro">At the end of every month I write down what I achieved, what I learned and what comes next.</p>
-
       <div class="entries">
-        <article class="entry">
-          <h3>December 2026</h3>
-          <div class="meta">Written on 31 December 2026</div>
-          <p>A two or three line summary of the month: what the main focus was and how it went.</p>
-
-          <h4>What I achieved</h4>
-          <ul>
-            <li>Finished a chapter of the research project</li>
-            <li>Uploaded the paper draft to GitHub</li>
-            <li>Made progress on the scholarship project</li>
-          </ul>
-
-          <h4>What I learned</h4>
-          <p>One or two things that were new or hard this month, in your own words.</p>
-
-          <h4>Next month</h4>
-          <p>The goals for the coming month.</p>
-        </article>
+        <p class="soon">The first entry will be posted at the end of December 2026.</p>
       </div>
     </div>
   </section>
 
-  <!-- NOTES — EDIT. Put your PDFs in the files/ folder. -->
+  <!-- NOTES — EDIT. Put your PDFs in the files folder, then add rows like this one and delete the "soon" line:
+  <li>
+    <div><div class="t">Topic name</div><div class="d">One line on what the notes cover</div></div>
+    <a href="files/topic-notes.pdf">PDF</a>
+  </li>
+  -->
   <section id="notes">
     <div class="wrap">
       <h2>Knowledge notes</h2>
-      <p class="intro">Topic-wise notes I’ve written while studying.</p>
-
+      <p class="intro">Topic-wise notes I write while studying.</p>
       <ul class="notes">
-        <li>
-          <div><div class="t">Real Analysis</div><div class="d">Sequences, series and continuity</div></div>
-          <a href="files/real-analysis-notes.pdf">PDF</a>
-        </li>
-        <li>
-          <div><div class="t">Linear Algebra</div><div class="d">Vector spaces and linear maps</div></div>
-          <a href="files/linear-algebra-notes.pdf">PDF</a>
-        </li>
-        <li>
-          <div><div class="t">Your next topic</div><div class="d">One line on what the notes cover</div></div>
-          <a href="files/topic-notes.pdf">PDF</a>
-        </li>
+        <li><p class="soon">Notes will be added here, topic by topic.</p></li>
       </ul>
-
-      <div class="formula">
-        <b>Formulas work too.</b> Write them in your page like this and they render properly:
-        \( \displaystyle \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6} \)
-      </div>
     </div>
   </section>
 
-  <!-- CONTACT — EDIT. The form sends messages to your email through Formspree (free):
+  <!-- CONTACT — The form sends messages to your email through Formspree (free):
        1) sign up at formspree.io  2) create a form  3) paste its ID in the action below. -->
   <section id="contact">
     <div class="wrap">
@@ -334,7 +343,7 @@
       <div class="contact-grid">
         <form id="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
           <div class="field">
-            <label for="cname">Kundan Gupta</label>
+            <label for="cname">Your name</label>
             <input id="cname" name="name" type="text" autocomplete="name" required>
           </div>
           <div class="field">
@@ -353,7 +362,6 @@
         <ul class="reach">
           <li><a href="mailto:qundan7355@gmail.com">qundan7355@gmail.com</a><span class="d">Email me directly</span></li>
           <li><a href="https://github.com/kundanmath" target="_blank" rel="noopener">GitHub</a><span class="d">Code for all my projects</span></li>
-          <li><a href="https://www.linkedin.com/in/kundanmath" target="_blank" rel="noopener">LinkedIn</a><span class="d">Connect with me</span></li>
         </ul>
       </div>
     </div>
