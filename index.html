@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kundan Gupta · Mathematics, projects and notes</title>
+<meta name="description" content="Personal website: research project, paper, mentorship project, scholarship project, monthly vlog and knowledge notes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Math in your notes: write formulas like \( x^2 + y^2 = r^2 \) -->
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+
+<style>
+  :root {
+    --bg: #f4f7f9;
+    --surface: #ffffff;
+    --ink: #13202b;
+    --muted: #51636f;
+    --line: #d3dee5;
+    --accent: #0e6e6a;
+    --accent-ink: #ffffff;
+    --mark: #d99a1c;
+    --radius: 6px;
+    --serif: 'Spectral', Georgia, 'Times New Roman', serif;
+    --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f171d;
+      --surface: #16212a;
+      --ink: #e5edf1;
+      --muted: #9bb0bb;
+      --line: #26343d;
+      --accent: #58c4b9;
+      --accent-ink: #0f171d;
+      --mark: #f0b84a;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header.top { padding: 22px 0; }
+  header.top .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; justify-content: space-between; }
+  .brand { font: 700 1.25rem var(--serif); color: var(--ink); text-decoration: none; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .96rem; }
+  nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+
+  /* Hero */
+  .hero { padding: 56px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font: 700 clamp(2.6rem, 6vw, 4.2rem)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 20px; }
+  .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34rem; margin: 0 0 30px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: var(--radius); font-weight: 600; text-decoration: none; border: 1.5px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost { color: var(--accent); }
+  .btn.ghost:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .graph { width: 100%; height: auto; display: block; color: var(--muted); }
+  .graph .grid { stroke: var(--line); stroke-width: 1; }
+  .graph .axis { stroke: currentColor; stroke-width: 1.5; }
+  .graph .curve { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+  .graph .drop { stroke: var(--mark); stroke-width: 1.5; stroke-dasharray: 4 5; }
+  .graph .pt { fill: var(--mark); }
+  .graph text { fill: currentColor; font: italic 600 15px var(--serif); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section > .wrap > h2 { font: 700 1.9rem/1.2 var(--serif); margin: 0 0 8px; letter-spacing: -.01em; }
+  .intro { color: var(--muted); margin: 0 0 32px; max-width: 40rem; }
+  #about p { max-width: 42rem; margin: 0 0 14px; font-family: var(--serif); font-size: 1.2rem; line-height: 1.7; }
+
+  /* Rows (projects, paper) */
+  .row { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 8px 32px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row h3 { font: 600 1.2rem/1.3 var(--serif); margin: 0; }
+  .row .meta { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+  .row p { margin: 0; color: var(--muted); }
+  .links { display: flex; gap: 16px; font-weight: 600; font-size: .96rem; white-space: nowrap; }
+
+  /* Monthly vlog (written) */
+  .entries { max-width: 46rem; }
+  .entry { padding: 26px 0; border-top: 1px solid var(--line); }
+  .entry:last-child { border-bottom: 1px solid var(--line); }
+  .entry h3 { font: 600 1.4rem/1.3 var(--serif); margin: 0; }
+  .entry .meta { color: var(--muted); font-size: .92rem; margin: 2px 0 14px; }
+  .entry h4 { font: 600 1rem var(--sans); margin: 18px 0 6px; }
+  .entry p { margin: 0 0 12px; }
+  .entry ul { margin: 0 0 12px; padding-left: 1.2rem; }
+  .entry li { margin-bottom: 4px; }
+
+  /* Notes */
+  .notes { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+  .notes li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .notes li:last-child { border-bottom: 1px solid var(--line); }
+  .notes .t { font-weight: 600; }
+  .notes .d { color: var(--muted); font-size: .94rem; }
+  .formula { margin-top: 28px; padding: 18px 22px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; max-width: 46rem; }
+  .formula b { font-family: var(--serif); }
+
+  /* Contact form */
+  .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+  .field input, .field textarea { width: 100%; padding: 11px 13px; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); }
+  .field textarea { min-height: 150px; resize: vertical; }
+  .field input:focus, .field textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+  button.btn { cursor: pointer; font: inherit; font-weight: 600; }
+  button.btn:disabled { opacity: .6; cursor: default; }
+  .hp { position: absolute; left: -9999px; }
+  #form-status { margin: 14px 0 0; font-weight: 500; min-height: 1.5em; }
+  .reach { list-style: none; margin: 0; padding: 0; }
+  .reach li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .reach li:last-child { border-bottom: 1px solid var(--line); }
+  .reach a { font-weight: 600; }
+  .reach .d { display: block; color: var(--muted); font-size: .92rem; }
+
+  /* Contact + footer */
+  #contact .links { flex-wrap: wrap; font-size: 1.05rem; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .92rem; }
+
+  @media (max-width: 800px) {
+    .hero { padding: 32px 0 48px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .graph { max-width: 420px; }
+    .row { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Kundan Gupta</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#paper">Paper</a></li>
+        <li><a href="#vlogs">Monthly vlog</a></li>
+        <li><a href="#notes">Notes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO — EDIT: Kundan Gupta, one-line intro, GitHub link -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Kundan Gupta</h1>
+        <p class="lead">M.Sc. Mathematics student. I write up what I learn and share the projects I build, from research and scholarship work to a monthly written vlog.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn ghost" href="https://github.com/kundanmath" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+      </div>
+      <svg class="graph" viewBox="0 0 420 300" role="img" aria-label="A smooth curve plotted on x and y axes with one point marked">
+        <g class="grid">
+          <path d="M60 20V260M110 20V260M160 20V260M210 20V260M260 20V260M310 20V260M360 20V260"/>
+          <path d="M10 40H400M10 90H400M10 140H400M10 190H400M10 240H400"/>
+        </g>
+        <path class="axis" d="M10 190H405M60 15V265"/>
+        <path class="curve" d="M60 230C120 230 140 60 215 85S320 230 395 70"/>
+        <path class="drop" d="M215 85V190"/>
+        <circle class="pt" cx="215" cy="85" r="7"/>
+        <text x="228" y="76">f(x)</text>
+        <text x="206" y="212">x</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ABOUT — EDIT -->
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I’m a mathematics student who likes understanding a topic well enough to explain it. This site is where I keep my research work, my paper, my mentorship and scholarship projects, my monthly vlog and my study notes in one place.</p>
+      <p>Everything here is linked to its code or source on GitHub, so you can follow along or reuse it.</p>
+    </div>
+  </section>
+
+  <!-- PROJECTS — EDIT titles, descriptions, links. Copy a <article class="row"> block to add more. -->
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="intro">Research, mentorship and scholarship work, with code and write-ups.</p>
+
+      <article class="row">
+        <div>
+          <h3>Research project title</h3>
+          <div class="meta">Research · 2026</div>
+        </div>
+        <p>Two or three lines on the question you studied, the method you used and what you found.</p>
+        <div class="links">
+          <a href="https://github.com/kundanmath/research-project" target="_blank" rel="noopener">Code</a>
+          <a href="files/research-report.pdf">Report</a>
+        </div>
+      </article>
+
+      <article class="row">
+        <div>
+          <h3>Mentorship project title</h3>
+          <div class="meta">Mentorship · 2026</div>
+        </div>
+        <p>What you worked on with your mentor, what you built and what you learned along the way.</p>
+        <div class="links">
+          <a href="https://github.com/kundanmath/mentorship-project" target="_blank" rel="noopener">Code</a>
+          <a href="#vlogs">Progress</a>
+        </div>
+      </article>
+
+      <article class="row">
+        <div>
+          <h3>Scholarship project title</h3>
+          <div class="meta">Scholarship · 2026</div>
+        </div>
+        <p>What the scholarship project is about, what you built or studied and where it stands now.</p>
+        <div class="links">
+          <a href="https://github.com/kundanmath/scholarship-project" target="_blank" rel="noopener">Code</a>
+          <a href="files/scholarship-report.pdf">Report</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PAPER — EDIT -->
+  <section id="paper">
+    <div class="wrap">
+      <h2>Paper</h2>
+      <p class="intro">Published or in-progress work.</p>
+
+      <article class="row">
+        <div>
+          <h3>Title of your paper</h3>
+          <div class="meta">Kundan Gupta · Draft, 2026</div>
+        </div>
+        <p>A short abstract in two or three sentences: the problem, the approach and the main result.</p>
+        <div class="links">
+          <a href="files/paper.pdf">PDF</a>
+          <a href="https://github.com/kundanmath/paper" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MONTHLY VLOG (written) — EDIT. At the end of each month, copy one <article class="entry"> block
+       to the top of the list and write about the month. Newest entry goes first. -->
+  <section id="vlogs">
+    <div class="wrap">
+      <h2>Monthly vlog</h2>
+      <p class="intro">At the end of every month I write down what I achieved, what I learned and what comes next.</p>
+
+      <div class="entries">
+        <article class="entry">
+          <h3>December 2026</h3>
+          <div class="meta">Written on 31 December 2026</div>
+          <p>A two or three line summary of the month: what the main focus was and how it went.</p>
+
+          <h4>What I achieved</h4>
+          <ul>
+            <li>Finished a chapter of the research project</li>
+            <li>Uploaded the paper draft to GitHub</li>
+            <li>Made progress on the scholarship project</li>
+          </ul>
+
+          <h4>What I learned</h4>
+          <p>One or two things that were new or hard this month, in your own words.</p>
+
+          <h4>Next month</h4>
+          <p>The goals for the coming month.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES — EDIT. Put your PDFs in the files/ folder. -->
+  <section id="notes">
+    <div class="wrap">
+      <h2>Knowledge notes</h2>
+      <p class="intro">Topic-wise notes I’ve written while studying.</p>
+
+      <ul class="notes">
+        <li>
+          <div><div class="t">Real Analysis</div><div class="d">Sequences, series and continuity</div></div>
+          <a href="files/real-analysis-notes.pdf">PDF</a>
+        </li>
+        <li>
+          <div><div class="t">Linear Algebra</div><div class="d">Vector spaces and linear maps</div></div>
+          <a href="files/linear-algebra-notes.pdf">PDF</a>
+        </li>
+        <li>
+          <div><div class="t">Your next topic</div><div class="d">One line on what the notes cover</div></div>
+          <a href="files/topic-notes.pdf">PDF</a>
+        </li>
+      </ul>
+
+      <div class="formula">
+        <b>Formulas work too.</b> Write them in your page like this and they render properly:
+        \( \displaystyle \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6} \)
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT — EDIT. The form sends messages to your email through Formspree (free):
+       1) sign up at formspree.io  2) create a form  3) paste its ID in the action below. -->
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="intro">Questions, feedback or a collaboration idea? Send me a message and I’ll reply by email.</p>
+
+      <div class="contact-grid">
+        <form id="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
+          <div class="field">
+            <label for="cname">Kundan Gupta</label>
+            <input id="cname" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cemail">Your email</label>
+            <input id="cemail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cmsg">Message</label>
+            <textarea id="cmsg" name="message" required></textarea>
+          </div>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn primary" type="submit">Send message</button>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <ul class="reach">
+          <li><a href="mailto:qundan7355@gmail.com">qundan7355@gmail.com</a><span class="d">Email me directly</span></li>
+          <li><a href="https://github.com/kundanmath" target="_blank" rel="noopener">GitHub</a><span class="d">Code for all my projects</span></li>
+          <li><a href="https://www.linkedin.com/in/kundanmath" target="_blank" rel="noopener">LinkedIn</a><span class="d">Connect with me</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Kundan Gupta. Hosted on GitHub Pages.</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('contact-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('form-status');
+    var btn = form.querySelector('button');
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (res) {
+        if (res.ok) { form.reset(); status.textContent = 'Thank you. Your message has been sent.'; }
+        else { status.textContent = 'The message could not be sent. Please email me directly.'; }
+      })
+      .catch(function () { status.textContent = 'The message could not be sent. Please email me directly.'; })
+      .then(function () { btn.disabled = false; });
+  });
+</script>
+</body>
+</html>
